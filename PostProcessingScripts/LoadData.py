@@ -196,10 +196,6 @@ def LoadDAQData(ExpPath):
         'Bool1': int,
         'Bool2': int
     })
-
-    # Corrections Voltage (find the starting point of motor movement and reference voltage from this point)
-    j = dfDaq['Bool1'].eq(1).idxmax()
-    dfDaq['Voltage'] -= dfDaq['Voltage'][:j].mean()
     
     return dfDaq
 
