@@ -39,7 +39,8 @@ def reduce_cycles(cycles_list):
     cycle_means = []
     for cycle in cycles_list:
         cycle = cycle.copy()
-        resistance = R_FIXED * cycle["Voltage"] / (VIN - cycle["Voltage"])
+        # resistance = R_FIXED * cycle["Voltage"] / (VIN - cycle["Voltage"]) # Rx GND
+        resistance = R_FIXED * (VIN - cycle["Voltage"]) / cycle["Voltage"]  # Rx VCC
         cycle["Resistance"] = resistance.replace([np.inf, -np.inf], np.nan)
         cycle["Resistance_kOhm"] = cycle["Resistance"] / 1000
 

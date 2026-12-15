@@ -43,7 +43,8 @@ if __name__ == "__main__":
 
         # Merge the resistance (voltage divider) into every cycle
         for cycle in cycles_list:
-            resistance = R_FIXED * cycle["Voltage"] / (VIN - cycle["Voltage"])
+            # resistance = R_FIXED * cycle["Voltage"] / (VIN - cycle["Voltage"]) # Rx GND
+            resistance = R_FIXED * (VIN - cycle["Voltage"]) / cycle["Voltage"]  # Rx VCC
             cycle["Resistance"] = resistance.replace([np.inf, -np.inf], np.nan)
             cycle["Resistance_kOhm"] = cycle["Resistance"] / 1000
 

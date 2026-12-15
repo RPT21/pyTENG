@@ -407,7 +407,7 @@ if __name__ == '__main__':
             plt.figure(figsize=(12, 6))
             
             # Plot Position vs Time
-            plt.subplot(2, 1, 1)
+            plt.subplot(3, 1, 1)
             plt.plot(dfData_all['Time'], dfData_all['Position'], label='Position', color='blue')
             plt.xlabel('Time (s)')
             plt.ylabel('Position (mm)')
@@ -416,13 +416,23 @@ if __name__ == '__main__':
             plt.legend()
             
             # Plot Voltage vs Time
-            plt.subplot(2, 1, 2)
+            plt.subplot(3, 1, 2)
             plt.plot(dfData_all['Time'], dfData_all['Voltage'], label='Voltage', color='red')
             plt.xlabel('Time (s)')
             plt.ylabel('Voltage (V)')
             plt.title('Voltage vs Time')
             plt.grid(True)
             plt.legend()
+
+            # Plot Force vs Time
+            plt.subplot(3, 1, 3)
+            plt.plot(dfData_all['Time'], dfData_all['Force'], label='Force', color='green')
+            plt.xlabel('Time (s)')
+            plt.ylabel('Force (N)')
+            plt.title('Force vs Time')
+            plt.grid(True)
+            plt.legend()
+
             plt.tight_layout()
             plt.show()
         
